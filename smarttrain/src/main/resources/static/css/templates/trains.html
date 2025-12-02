@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Trains</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"/>
+    <script th:src="@{/js/websocket.js}"></script>
+</head>
+<body>
+<div class="container">
+    <h1>Live Train List</h1>
+    <a href="/trains/add" class="btn btn-primary">Add Train</a>
+    <table class="table" id="trainList">
+        <thead>
+        <tr>
+            <th>Name</th>
+            <th>Arrival</th>
+            <th>Departure</th>
+            <th>Priority</th>
+            <th>Type</th>
+            <th>Length</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="train : ${trains}">
+            <td th:text="${train.name}"></td>
+            <td th:text="${train.arrivalTime}"></td>
+            <td th:text="${train.departureTime}"></td>
+            <td th:text="${train.priority}"></td>
+            <td th:text="${train.type}"></td>
+            <td th:text="${train.length}"></td>
+            <td>
+                <a th:href="@{/trains/edit/{id}(id=${train.id})}" class="btn btn-sm btn-warning">Edit</a>
+                <a th:href="@{/trains/delete/{id}(id=${train.id})}" class="btn btn-sm btn-danger">Delete</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

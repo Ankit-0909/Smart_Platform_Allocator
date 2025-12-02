@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"/>
+    <link th:href="@{/css/style.css}" rel="stylesheet"/>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script th:src="@{/js/websocket.js}"></script>
+    <script th:src="@{/js/dashboard.js}"></script>
+</head>
+<body>
+<div class="container">
+    <h1>Admin Dashboard</h1>
+    <div>
+        <h2>Live Platform Status</h2>
+        <table class="table">
+            <thead>
+            <tr>
+                <th>Platform</th>
+                <th>Status</th>
+            </tr>
+            </thead>
+            <tbody id="platformStatus">
+            <!-- Populated by JS -->
+            </tbody>
+        </table>
+    </div>
+    <div>
+        <h2>Platform Utilization</h2>
+        <canvas id="platformChart"></canvas>
+    </div>
+    <a href="/trains" class="btn btn-primary">Trains</a>
+    <a href="/platforms" class="btn btn-primary">Platforms</a>
+    <a href="/delays/update" class="btn btn-primary">Update Delay</a>
+    <a href="/logs" class="btn btn-primary">Logs</a>
+</div>
+</body>
+</html>

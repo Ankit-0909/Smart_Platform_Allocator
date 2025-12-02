@@ -1,0 +1,50 @@
+CREATE DATABASE IF NOT EXISTS smart_train_db;
+
+USE smart_train_db;
+
+CREATE TABLE IF NOT EXISTS train (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(255) NOT NULL,
+    arrival_time DATETIME NOT NULL,
+    departure_time DATETIME NOT NULL,
+    priority INT NOT NULL,
+    type VARCHAR(50) NOT NULL,
+    length INT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS platform (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    platform_number INT NOT NULL,
+    type VARCHAR(50) NOT NULL,
+    length INT NOT NULL,
+    status VARCHAR(50) DEFAULT 'AVAILABLE'
+);
+
+CREATE TABLE IF NOT EXISTS allocation (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    train_id BIGINT NOT NULL,
+    platform_id BIGINT NOT NULL,
+    allocated_at DATETIME NOT NULL,
+    status VARCHAR(50) NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS user (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(50) NOT NULL,
+    password VARCHAR(255) NOT NULL,
+    role VARCHAR(50) NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS allocation_log (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    event VARCHAR(50) NOT NULL,
+    details TEXT,
+    time DATETIME NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS delay_info (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    train_id BIGINT NOT NULL,
+    new_arrival DATETIME NOT NULL,
+    new_departure DATETIME NOT NULL
+);

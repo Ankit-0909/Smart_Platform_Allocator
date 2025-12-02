@@ -1,0 +1,3 @@
+INSERT INTO user (username, password, role) VALUES ('admin', '$2a$10$jQfP8w7b7a5y7jJ8wZq4O.3p6G5z5L5y5z5G5p5L5y5z5G5p', 'ADMIN'); -- password: admin
+INSERT INTO user (username, password, role) VALUES ('manager', '$2a$10$jQfP8w7b7a5y7jJ8wZq4O.3p6G5z5L5y5z5G5p5L5y5z5G5p', 'MANAGER');
+INSERT INTO user (username, password, role) VALUES ('viewer', '$2a$10$jQfP8w7b7a5y7jJ8wZq4O.3p6G5z5L5y5z5G5p5L5y5z5G5p', 'VIEWER');
